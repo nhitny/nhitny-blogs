@@ -16,12 +16,14 @@ export default async function Home() {
   ).sort() as string[];
 
   const latestPosts = posts.slice(0, 3);
-  // most-read posts, skipping the ones already shown under "mới nhất"
+  // most-read posts; prefer ones not already shown under "mới nhất",
+  // but fall back to them when the blog has too few posts
   const latestIds = new Set(latestPosts.map((p: any) => p.id));
-  const featuredPosts = [...posts]
-    .filter((p: any) => !latestIds.has(p.id))
-    .sort((a, b) => (b.views || 0) - (a.views || 0))
-    .slice(0, 3);
+  const byViews = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0));
+  const featuredPosts = [
+    ...byViews.filter((p: any) => !latestIds.has(p.id)),
+    ...byViews.filter((p: any) => latestIds.has(p.id)),
+  ].slice(0, 3);
 
   return (
     <main className="st-home flex min-h-screen flex-col">
