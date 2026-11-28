@@ -32,7 +32,7 @@ export default function AboutPage() {
           <div className="lg:col-span-7">
             <span className="st-label">~/about</span>
             <h1 className="st-page-title">
-              Xin chào, mình là <em>Yến Nhi.</em>
+              Xin chào, mình là <em className="whitespace-nowrap">Yến Nhi.</em>
             </h1>
             <p className="st-lead !max-w-xl">
               <b>AI Engineer</b> và học viên thạc sĩ Khoa học Máy tính tại <b>UIT – VNU-HCM</b>. Mình mê cách máy
