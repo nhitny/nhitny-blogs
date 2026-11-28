@@ -16,7 +16,12 @@ export default async function Home() {
   ).sort() as string[];
 
   const latestPosts = posts.slice(0, 3);
-  const featuredPosts = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 3);
+  // most-read posts, skipping the ones already shown under "mới nhất"
+  const latestIds = new Set(latestPosts.map((p: any) => p.id));
+  const featuredPosts = [...posts]
+    .filter((p: any) => !latestIds.has(p.id))
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 3);
 
   return (
     <main className="st-home flex min-h-screen flex-col">
@@ -25,35 +30,9 @@ export default async function Home() {
 
       <Reveal>
         <Journey>
-          {/* ---------- 01 FEATURED ---------- */}
+          {/* ---------- 01 LATEST ---------- */}
           <section className="st-wrap st-section st-chapter st-reveal">
-            <ChapterMark n="01" name="nổi bật" note="được đọc nhiều nhất" />
-            <h2 className="st-h2">
-              Bài viết <em>nổi bật</em>
-            </h2>
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredPosts.length > 0 ? (
-                featuredPosts.map((post: any, i: number) => (
-                  <BlogHeader key={`featured-${post.id}`} data={post} index={i} />
-                ))
-              ) : (
-                <p className="st-body">Chưa có bài viết nổi bật nào.</p>
-              )}
-            </div>
-          </section>
-
-          {/* ---------- 02 TOPICS ---------- */}
-          <section className="st-wrap st-section st-chapter pt-0 st-reveal">
-            <ChapterMark n="02" name="chủ đề" note="lối rẽ để khám phá" />
-            <h2 className="st-h2">
-              Chủ đề <em>khám phá</em>
-            </h2>
-            <TopicMarquee topics={topics} />
-          </section>
-
-          {/* ---------- 03 LATEST ---------- */}
-          <section className="st-wrap st-section st-chapter st-chapter-last pt-0 st-reveal">
-            <ChapterMark n="03" name="mới nhất" note="vừa viết xong, còn nóng hổi" final />
+            <ChapterMark n="01" name="mới nhất" note="vừa viết xong, còn nóng hổi" />
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="st-h2 !mb-0">
                 Mới <em>cập nhật</em>
@@ -68,6 +47,32 @@ export default async function Home() {
               ))}
             </div>
           </section>
+          {/* ---------- 02 FEATURED ---------- */}
+          <section className="st-wrap st-section st-chapter pt-0 st-reveal">
+            <ChapterMark n="02" name="nổi bật" note="được đọc nhiều nhất" />
+            <h2 className="st-h2">
+              Bài viết <em>nổi bật</em>
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredPosts.length > 0 ? (
+                featuredPosts.map((post: any, i: number) => (
+                  <BlogHeader key={`featured-${post.id}`} data={post} index={i} />
+                ))
+              ) : (
+                <p className="st-body">Chưa có bài viết nổi bật nào.</p>
+              )}
+            </div>
+          </section>
+
+          {/* ---------- 03 TOPICS ---------- */}
+          <section className="st-wrap st-section st-chapter st-chapter-last pt-0 st-reveal">
+            <ChapterMark n="03" name="chủ đề" note="lối rẽ để khám phá" final />
+            <h2 className="st-h2">
+              Chủ đề <em>khám phá</em>
+            </h2>
+            <TopicMarquee topics={topics} />
+          </section>
+
         </Journey>
       </Reveal>
     </main>

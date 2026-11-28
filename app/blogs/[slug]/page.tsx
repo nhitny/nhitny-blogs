@@ -461,7 +461,7 @@ export default function BlogSlugPage({
         </Link>
 
         {/* ---------- header ---------- */}
-        <header className="mx-auto max-w-4xl lg:mx-0">
+        <header>
           {tags.length > 0 && (
             <div className="mb-5 flex flex-wrap gap-2">
               {tags.map((tag) => (
